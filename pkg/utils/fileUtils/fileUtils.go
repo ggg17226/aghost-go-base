@@ -1,8 +1,9 @@
 package fileUtils
 
 import (
+	"crypto/rand"
 	log "github.com/sirupsen/logrus"
-	"math/rand"
+	"math/big"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -25,7 +26,8 @@ func FileExists(path string) bool {
 // GenerateFileNameWithTimeAndRandomNumber 根据时间和随机数生成文件名(generate file name with time and random number)
 func GenerateFileNameWithTimeAndRandomNumber() string {
 	timeStr := time.Now().Format("2006-01-02T15-04-05Z0700")
-	return timeStr + "-" + strconv.Itoa(rand.Intn(89999)+10000)
+	n, _ := rand.Int(rand.Reader, big.NewInt(90000))
+	return timeStr + "-" + strconv.Itoa(int(n.Int64())+10000)
 }
 
 // CreateAndWriteFile 创建并写入文件(create file and write content)
